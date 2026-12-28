@@ -1,0 +1,141 @@
+/* A wiki das cartas do Duelo Leve, com a cara da do duelo original: o dourado sobre o escuro quente, Cinzel nos títulos,
+   Inter no texto. O fundo é o mesmo em que o jogo desenha as cartas (DARK, em src/wiki.rs): quem mudar um muda o outro. */
+:root {
+  --fundo: #0e0d08;
+  --fundo-2: #17150d;
+  --linha: #3a3420;
+  --linha-forte: #6f6745;
+  --ouro: #e9dc8e;
+  --ouro-claro: #f6eeb8;
+  --ouro-escuro: #9b8f5c;
+  --texto: #d9d2b4;
+  --texto-dim: #9a9276;
+  --largura: 1430px;
+  --beira: 20px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--fundo); scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 17px/1.65 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ouro); text-decoration: none; }
+a:hover { color: var(--ouro-claro); }
+h1, h2, h3 { font-family: Cinzel, Georgia, serif; color: var(--ouro-claro); font-weight: 600; letter-spacing: 0.04em; margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+
+/* --- o topo */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+}
+.topo-dentro { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: var(--largura); margin: 0 auto; padding: 0 var(--beira); }
+.aba { display: block; font-family: Cinzel, Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ouro-escuro); padding: 18px 12px 15px; border-bottom: 2px solid transparent; }
+.aba.ativa { color: var(--ouro-claro); border-bottom-color: var(--ouro); }
+.marca {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 0;
+  font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 18px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ouro-claro);
+}
+.losango { width: 12px; height: 12px; transform: rotate(45deg); border: 2px solid var(--ouro); box-shadow: 0 0 10px rgba(233, 220, 142, 0.45); }
+
+/* --- a abertura */
+.abertura { max-width: var(--largura); margin: 0 auto; padding: 64px var(--beira) 28px; }
+.abertura h1 { font-size: clamp(38px, 7vw, 64px); letter-spacing: 0.08em; text-transform: uppercase; }
+.abertura p { max-width: 660px; color: var(--texto-dim); font-size: 18px; margin: 14px 0 0; }
+
+/* --- a busca e os filtros, que ficam à vista */
+/* (vai de um lado ao outro da tela, com o que há nela alinhado com o resto: o brilho das cartas da beira passa delas, e é
+   aqui que ele acaba) */
+.wiki { padding: 0 max(var(--beira), calc(50% - var(--largura) / 2 + var(--beira))) 64px; overflow-x: clip; }
+.wiki-busca {
+  position: sticky; top: 56px; z-index: 5;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+  margin: 0 calc(50% - 50vw) 18px; padding: 12px calc(50vw - 50%) 10px;
+}
+.busca { width: 100%; font: inherit; font-size: 17px; color: var(--texto); background: var(--fundo-2); border: 1px solid var(--linha-forte); border-radius: 0; padding: 10px 14px; outline: none; }
+.busca:focus { border-color: var(--ouro); }
+.filtros-cartas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.separa { width: 1px; margin: 3px 6px; background: var(--linha-forte); }
+.filtro-carta { flex: none; font: inherit; font-size: 13px; color: var(--texto); background: var(--fundo-2); border: 1px solid var(--linha-forte); padding: 4px 10px; cursor: pointer; }
+.filtro-carta:hover { border-color: var(--ouro-escuro); }
+.filtro-carta[aria-pressed="true"] { background: var(--ouro); color: var(--fundo); border-color: var(--ouro); }
+.contagem { margin: 8px 0 0; font-size: 13px; color: var(--texto-dim); letter-spacing: 0.04em; }
+.vazio-cartas { text-align: center; color: var(--texto-dim); padding: 40px 0; }
+
+/* --- os tipos, e as famílias de cada um */
+.wiki-secao, .familia { scroll-margin-top: 226px; }
+.wiki-secao h2 { font-size: 26px; margin: 34px 0 10px; }
+.n { font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ouro-escuro); margin-left: 4px; }
+.indice { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14.5px; }
+.indice a { color: var(--texto-dim); white-space: nowrap; }
+.indice a::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; transform: rotate(45deg); background: var(--cor); }
+.indice a:hover { color: var(--ouro-claro); }
+.indice .n { font-size: 12.5px; margin-left: 1px; }
+.familia h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; letter-spacing: 0.08em; margin: 40px 0 34px; }
+.familia h3::before { content: ""; width: 9px; height: 9px; margin-right: 6px; transform: rotate(45deg); background: var(--cor); box-shadow: 0 0 10px var(--cor); }
+.familia h3::after { content: ""; flex: 1; height: 1px; margin-left: 10px; background: linear-gradient(to right, var(--linha-forte), transparent); }
+
+/* --- cada carta como o jogo a desenha, e do tamanho em que ela aparece nele (210 por WIDE, em src/wiki.rs: metade dos
+   pixels da imagem, e o texto fica nítido). O lugar dela na página é o da moldura; o brilho, que a imagem traz em volta,
+   passa dele e se mistura com o das vizinhas (clareia o fundo, nunca o tapa) */
+.grade, .filtrando .familias { display: grid; grid-template-columns: repeat(auto-fill, 210px); justify-content: space-between; gap: 44px 26px; }
+/* (procurando, as de um tipo ficam todas juntas: famílias de uma carta só tomariam a página) */
+.filtrando .familias { margin-top: 38px; }
+.filtrando .familia, .filtrando .grade { display: contents; }
+.filtrando .familia h3, .filtrando .indice { display: none; }
+/* (os raios de uma mítica sobem bem acima dela: mais espaço, para não passarem no título) */
+.familia:has(.wcarta:first-child[data-raridade="mitica"]) h3 { margin-bottom: 80px; }
+.filtrando .familias:has(.wcarta[data-raridade="mitica"]:not([hidden])) { margin-top: 80px; }
+.wcarta { margin: 0; scroll-margin-top: 230px; }
+.wcarta-face { --lado: 21.9048%; display: block; position: relative; aspect-ratio: var(--r); mix-blend-mode: lighten; transition: transform 0.18s; cursor: zoom-in; }
+.wcarta-face:hover { transform: translateY(-4px) scale(1.03); }
+.wcarta-img { position: absolute; left: calc(-1 * var(--lado)); top: 0; width: calc(100% + 2 * var(--lado)); height: auto; margin-top: calc(-1 * var(--cima)); pointer-events: none; color: transparent; }
+.wcarta-arte { position: absolute; image-rendering: pixelated; pointer-events: none; }
+.selos { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 12px; }
+.selo { font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-dim); border: 1px solid var(--linha-forte); padding: 1px 7px; }
+.selo-incomum { color: #79a6e8; border-color: #5a8ad8; }
+.selo-rara { color: #e07fca; border-color: #d25ab8; }
+.selo-lendaria { color: #f0a35a; border-color: #f0a35a; }
+.selo-mitica { color: #ff6a5c; border-color: #ff3a3a; }
+/* (a pedida pelo endereço acende duas vezes) */
+.pedida .wcarta-face::after { content: ""; position: absolute; inset: 0; box-shadow: 0 0 34px 10px var(--ouro); opacity: 0; animation: pedida 1.6s ease-out 2; }
+@keyframes pedida { 30% { opacity: 0.9; } }
+
+/* a carta ampliada: sozinha, no meio, sobre o fundo do site */
+.modal-carta { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--fundo); cursor: zoom-out; animation: aparece 0.16s ease-out; outline: none; }
+.modal-carta .wcarta-face { width: min(500px, 68vw, calc(82vh * var(--r))); cursor: zoom-out; }
+.modal-carta .wcarta-face:hover { transform: none; }
+body.com-modal { overflow: hidden; }
+@keyframes aparece { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+.rodape { border-top: 1px solid var(--linha); color: var(--texto-dim); font-size: 13.5px; text-align: center; padding: 26px 16px 40px; }
+.rodape p { margin: 0; }
+
+/* (os filtros numa linha só, que corre de lado onde ela não cabe: em mais, tomariam a tela) */
+@media (max-width: 920px) {
+  .filtros-cartas { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--beira)); padding-right: var(--beira); scrollbar-width: none; }
+}
+@media (max-width: 760px) {
+  :root { --beira: 16px; }
+  body { font-size: 16px; }
+  .marca { font-size: 15px; letter-spacing: 0.08em; }
+  .aba { padding: 18px 8px 15px; font-size: 12.5px; letter-spacing: 0.1em; }
+  .abertura { padding-top: 40px; }
+  .grade, .filtrando .familias { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 34px 24px; }
+  .familia h3 { margin: 32px 0 26px; }
+  .modal-carta .wcarta-face { width: min(84vw, calc(78vh * var(--r))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wcarta-face, .modal-carta { transition: none; animation: none; }
+  .pedida .wcarta-face::after { opacity: 0.6; animation: none; }
+}
